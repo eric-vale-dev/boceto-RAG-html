@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RAG TeraBot | Entrenamiento</title>
+  <meta name="description"
+    content="RAG TeraBot - Entrena tus modelos de IA con tus propios documentos (.txt, .md) de forma segura y eficiente." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary-fixed": "#d8e2ff",
+            "primary-fixed-dim": "#adc6ff",
+            "on-tertiary-fixed": "#351000",
+            "primary": "#adc6ff",
+            "on-surface-variant": "#c1c6d7",
+            "secondary-container": "#26467d",
+            "background": "#131313",
+            "on-background": "#e5e2e1",
+            "inverse-surface": "#e5e2e1",
+            "on-surface": "#e5e2e1",
+            "secondary": "#adc6ff",
+            "surface-container-highest": "#353534",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#004493",
+            "tertiary-fixed-dim": "#ffb595",
+            "on-tertiary": "#571e00",
+            "on-primary-container": "#00285c",
+            "secondary-fixed-dim": "#adc6ff",
+            "outline-variant": "#414755",
+            "tertiary-container": "#ef6719",
+            "on-primary-fixed": "#001a41",
+            "error-container": "#93000a",
+            "primary-container": "#4b8eff",
+            "tertiary-fixed": "#ffdbcc",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#131313",
+            "tertiary": "#ffb595",
+            "on-secondary-container": "#98b5f3",
+            "on-tertiary-fixed-variant": "#7c2e00",
+            "on-secondary": "#082f65",
+            "surface-container-lowest": "#0e0e0e",
+            "on-secondary-fixed": "#001a41",
+            "on-primary": "#002e69",
+            "surface-container-high": "#2a2a2a",
+            "surface-bright": "#3a3939",
+            "surface-container-low": "#1c1b1b",
+            "surface-container": "#201f1f",
+            "surface": "#131313",
+            "outline": "#8b90a0",
+            "inverse-on-surface": "#313030",
+            "surface-variant": "#353534",
+            "inverse-primary": "#005bc1",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#d8e2ff",
+            "surface-tint": "#adc6ff",
+            "on-tertiary-container": "#4c1a00",
+            "on-secondary-fixed-variant": "#26467d"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #000000;
+      color: #e5e2e1;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+
+    .glass-panel {
+      background: rgba(28, 27, 27, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="flex min-h-screen overflow-hidden">
+  <!-- SideNavBar (Shared Component JSON Integration) -->
+  <aside class="fixed left-0 top-0 h-full flex flex-col h-screen w-64 border-none bg-[#1c1b1b] z-50">
+    <div class="p-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-primary-container"
+            style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+        </div>
+        <div>
+          <h1 class="font-manrope font-bold text-[#adc6ff] text-xl leading-tight">RAG TeraBot</h1>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-semibold">TECHNOKING
+          </p>
+        </div>
+      </div>
+      <div class="mb-4">
+        <p class="text-[10px] uppercase tracking-widest text-[#c1c6d7]/40 font-bold mb-4">Selecciona el modelo que
+          quieras entrenar</p>
+      </div>
+      <nav class="space-y-1 font-manrope text-sm font-medium tracking-tight">
+        <!-- Ventas (Active State Logic: Context matches dashboard/sales intent) -->
+        <a class="flex items-center gap-3 px-4 py-3 text-[#4b8eff] bg-[#353534]/50 border border-primary/20 rounded-xl transition-all duration-300 shadow-lg shadow-primary/5"
+          href="#">
+          <span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+          <span>Ventas</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-[#c1c6d7] hover:bg-[#2a2a2a] hover:text-[#e5e2e1] rounded-xl transition-all duration-300 group"
+          href="#">
+          <span class="material-symbols-outlined transition-transform group-hover:scale-110"
+            data-icon="menu_book">menu_book</span>
+          <span>Manuales de Usuario</span>
+        </a>
+      </nav>
+    </div>
+    <div class="mt-auto p-6 space-y-1 border-t border-white/5 font-manrope text-sm font-medium">
+      <div
+        class="mt-2 flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high/30 border border-white/5 shadow-inner">
+        <img alt="User profile avatar" class="w-8 h-8 rounded-full border border-primary/20"
+          data-alt="Close up portrait of a professional man with a minimalist aesthetic background, high-end editorial lighting"
+          src="" />
+        <div class="overflow-hidden">
+          <p class="text-xs font-bold truncate">Alex Rivera</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <!-- Main Content Canvas -->
+  <main class="flex-1 ml-64 flex flex-col min-h-screen bg-background relative overflow-hidden">
+    <!-- TopNavBar (Shared Component JSON Integration) -->
+    <header
+      class="sticky top-0 w-full z-40 flex justify-between items-center px-8 h-16 border-b border-[#353534]/30 bg-[#131313]/80 backdrop-blur-xl">
+      <div class="flex items-center gap-8">
+        <span class="text-[#e5e2e1] font-black text-lg font-headline">Entrenamiento de Modelos IA para TechnoKing</span>
+        <nav class="hidden md:flex gap-6 font-manrope font-semibold text-sm">
+          <a class="text-[#4b8eff] border-b-2 border-[#4b8eff] pb-1" href="#">Dashboard</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-6">
+
+        <div class="flex gap-3 text-on-surface-variant">
+        </div>
+      </div>
+    </header>
+    <!-- Central Workspace -->
+    <div class="flex flex-1 overflow-hidden p-6 gap-6 justify-between">
+      <!-- Left Side: File Management -->
+      <section class="flex-1 flex flex-col gap-8 max-w-4xl">
+        <!-- Upload Zone -->
+        <div class="relative group">
+          <div
+            class="absolute -inset-0.5 bg-gradient-to-r from-primary/20 to-transparent rounded-xl blur opacity-30 group-hover:opacity-50 transition duration-1000">
+          </div>
+          <div
+            class="relative flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/30 bg-surface-container-low rounded-xl p-12 transition-all hover:border-primary/40 hover:bg-surface-container-high/40">
+            <div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+            </div>
+            <h3 class="font-headline text-lg font-semibold mb-1">Cargar Documentos de Origen</h3>
+            <p class="text-on-surface-variant text-sm mb-6">Solo archivos .txt & .md hasta 50MB</p>
+            <button
+              class="flex items-center gap-2 px-6 py-2.5 bg-surface-container-highest border border-outline-variant/20 rounded-lg text-sm font-bold transition-all hover:bg-surface-bright">
+              <span class="material-symbols-outlined text-sm">add</span>
+              Añadir Nuevo
+            </button>
+          </div>
+        </div>
+        <!-- File List (Editorial Style) -->
+        <div class="flex flex-col flex-1 min-h-0">
+          <div class="flex justify-between items-end mb-6">
+            <h2 class="font-headline text-2xl font-bold tracking-tight">Archivos Cargados</h2>
+          </div>
+          <div class="overflow-y-auto no-scrollbar space-y-3">
+            <!-- File Item 1 -->
+            <div
+              class="group flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-highest rounded-xl transition-all duration-300 border border-transparent hover:border-outline-variant/20">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-surface-container flex items-center justify-center rounded-lg">
+                  <span class="material-symbols-outlined text-primary">description</span>
+                </div>
+                <div>
+                  <p class="font-body font-medium text-sm">datos_ventas_mensuales.txt</p>
+                  <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">12.4 KB • Texto
+                    Plano
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
+                  <span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                  <span class="text-[10px] font-bold text-primary uppercase">Indexado</span>
+                </div>
+                <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button class="p-2 hover:text-primary transition-colors"><span
+                      class="material-symbols-outlined text-lg">visibility</span></button>
+                  <button onclick="if(confirm('¿Estás seguro de borrar este archivo?')) this.closest('.group').remove()"
+                    class="p-2 hover:text-error transition-colors"><span
+                      class="material-symbols-outlined text-lg">delete</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- File Item 2 -->
+            <div
+              class="group flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-highest rounded-xl transition-all duration-300 border border-transparent hover:border-outline-variant/20">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-surface-container flex items-center justify-center rounded-lg">
+                  <span class="material-symbols-outlined text-primary">article</span>
+                </div>
+                <div>
+                  <p class="font-body font-medium text-sm">estrategia_comercial_2024.md</p>
+                  <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">8.2 KB • Markdown
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-8">
+                <div
+                  class="flex items-center gap-2 px-3 py-1 bg-surface-container-highest border border-outline-variant/20 rounded-full">
+                  <span class="w-1.5 h-1.5 bg-on-surface-variant/40 rounded-full"></span>
+                  <span class="text-[10px] font-bold text-on-surface-variant uppercase">Procesando</span>
+                </div>
+                <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button class="p-2 hover:text-primary transition-colors"><span
+                      class="material-symbols-outlined text-lg">visibility</span></button>
+                  <button onclick="if(confirm('¿Estás seguro de borrar este archivo?')) this.closest('.group').remove()"
+                    class="p-2 hover:text-error transition-colors"><span
+                      class="material-symbols-outlined text-lg">delete</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Pagination Mock -->
+            <div class="mt-6 flex justify-center items-center gap-2">
+              <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary/20 hover:text-primary transition-all">
+                <span class="material-symbols-outlined text-sm">chevron_left</span>
+              </button>
+              <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold text-xs">1</button>
+              <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary/20 hover:text-primary transition-all text-xs">2</button>
+              <button
+                class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-highest text-on-surface-variant hover:bg-primary/20 hover:text-primary transition-all">
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Right Sidebar: Preview Panel (Glassmorphism) -->
+      <aside
+        class="w-[750px] flex flex-col glass-panel rounded-2xl border border-outline-variant/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] relative overflow-hidden transition-all duration-500 hover:shadow-primary/10">
+        <div
+          class="p-6 border-b border-outline-variant/10 flex justify-between items-center bg-surface-container-low/50">
+          <h3 class="font-headline font-bold text-lg">Previsualización del Archivo</h3>
+          <div class="flex gap-2">
+            <button
+              class="p-1.5 bg-surface-container hover:bg-surface-bright rounded-lg transition-all text-on-surface-variant hover:text-primary">
+              <span class="material-symbols-outlined text-sm">zoom_in</span>
+            </button>
+            <button
+              class="p-1.5 bg-surface-container hover:bg-surface-bright rounded-lg transition-all text-on-surface-variant hover:text-primary">
+              <span class="material-symbols-outlined text-sm">zoom_out</span>
+            </button>
+            <button class="p-1.5 bg-surface-container hover:bg-red-500/20 hover:text-red-500 rounded-lg transition-all">
+              <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-8 font-body space-y-6">
+          <div class="p-8 bg-white/5 rounded-xl border border-white/5 shadow-inner">
+            <div class="mb-10 text-center space-y-2">
+              <h4 class="text-xl font-bold font-headline">Manual_Usuario_Obsidian_Final</h4>
+              <p class="text-xs text-on-surface-variant uppercase tracking-widest">Section 1.0: System Architecture</p>
+            </div>
+            <div class="space-y-4 text-on-surface/80 leading-relaxed text-sm">
+              <p
+                class="first-letter:text-4xl first-letter:font-bold first-letter:mr-3 first-letter:float-left first-letter:text-primary">
+                The Obsidian RAG engine represents a paradigm shift in editorial synthesis. By leveraging vector
+                embedding pipelines, the system achieves a 99.4% retrieval accuracy across unstructured datasets.</p>
+              <p>Our implementation utilizes a multi-stage reranking process that ensures that the 'context windows'
+                provided to the LLM are not only relevant but also taxonomically categorized.</p>
+              <div class="my-8 h-[200px] w-full rounded-xl overflow-hidden grayscale contrast-125 opacity-60">
+                <img alt="Abstract data visualization" class="w-full h-full object-cover"
+                  data-alt="Monochromatic abstract 3D visualization of interconnected data nodes and digital pathways, dark obsidian aesthetic with cyan highlights"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCudHYEAj7OqvPqVkkSqb_fIym7ubBQGlCGCneXBLopV1tov0f8aZ0DqzIY1YLA7zgKEM3Evh85aM0KLCOZUqZknfyPDjNTGz60qLgWKgMLzEzxKlC04NEjkFbd1fPkAj8DwZhs1mVCSKUFnIOB-ywtulCIFtXJwtrXIVW4qcoFJGJ0VFGXSGkScZTm9dYhYhG6x5adryYUy1SzPszXQY4Gdc3d9-VugFdWJr9atKw86ey45z1gRxKYPnMaUgwdgfsxDxae1N_A5sI" />
+              </div>
+              <h5 class="font-bold text-on-surface mt-6 mb-2">Key Integration Steps:</h5>
+              <ul class="space-y-2 list-disc list-inside text-on-surface-variant">
+                <li>Configure vector database endpoint</li>
+                <li>Define chunking strategy (Optimal: 512 tokens)</li>
+                <li>Initialize embedding model (Ada-002 or local)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <!-- Background Decorative Elements -->
+    <div
+      class="absolute bottom-[-10%] right-[-5%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none">
+    </div>
+    <div
+      class="absolute top-[20%] left-[20%] w-[300px] h-[300px] bg-secondary-container/5 rounded-full blur-[80px] -z-10 pointer-events-none">
+    </div>
+  </main>
+</body>
+
+</html>
